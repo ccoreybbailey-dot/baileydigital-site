@@ -1,14 +1,15 @@
+{% include lang.html -%}
+{%- include lang-pair.html -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ lang_html }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-{%- assign b = site.data.blog %}
 {%- assign description = page.description | default: b.description %}
 <title>{% if page.title_tag %}{{ page.title_tag | escape }}{% else %}{{ page.title | escape }} — BaileyDigital{% endif %}</title>
 <meta name="description" content="{{ description | escape }}">
 <meta name="author" content="Corey Bailey">
-<link rel="canonical" href="https://baileydigital.io{{ page.url }}">
+<link rel="canonical" href="https://baileydigital.io{{ page.url }}">{% include hreflang.html %}
 <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:url" content="https://baileydigital.io{{ page.url }}">
 <meta property="og:title" content="{{ page.title | escape }}">
@@ -27,7 +28,7 @@
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
-{% feed_meta %}
+{% if lang_fr %}<link type="application/atom+xml" rel="alternate" href="https://baileydigital.io/fr/blogue/feed.xml" title="BaileyDigital">{% else %}{% feed_meta %}{% endif %}
 <!--
   The shell for the Blog: the listing and every post. Built by GitHub
   Pages' own Jekyll; a post is one Markdown file in _posts/. Built from the
@@ -87,6 +88,13 @@
     font: 500 15px/1 var(--font); text-decoration: none; }
   .btn:hover { background: #22399A; }
   @media (max-width: 520px) { .bar nav .here { display: none; } .bar .btn { min-height: 40px; padding: 0 14px; font-size: 14px; } .bar__mark { height: 22px; } }
+  /* the language switch (FR / EN): the same page in the other language, styled like the Blog link */
+  .bar nav .lang { color: var(--ink); text-decoration: none; font-weight: 600; }
+  /* PENDING CCO: the phone bar. With the switch shown, the bar stops fitting at 406px (English)
+     and 424px (French), and in French again from 521px (where Blogue comes back) to 549px,
+     measured 2026-11-30. Hidden at those widths, with a margin, until the CCO decides.
+     Its own rule, not .here: it must stay independent of the rule that hides Blog. */
+  @media (max-width: 432px), (min-width: 521px) and (max-width: 557px) { .bar nav .lang { display: none; } }
 
   /* the logo's pen line, drawn still under a title */
   .penned { position: relative; display: inline; }
@@ -151,7 +159,7 @@
 </style>
 {%- if page.layout == 'post' %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"Corey Bailey","url":"https://baileydigital.io/"},"publisher":{"@type":"Organization","name":"BaileyDigital","url":"https://baileydigital.io/","logo":"https://baileydigital.io/logo.png"},"image":"https://baileydigital.io/og.png","mainEntityOfPage":"https://baileydigital.io{{ page.url }}","inLanguage":"en"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"Corey Bailey","url":"https://baileydigital.io/"},"publisher":{"@type":"Organization","name":"BaileyDigital","url":"https://baileydigital.io/","logo":"https://baileydigital.io/logo.png"},"image":"https://baileydigital.io/og.png","mainEntityOfPage":"https://baileydigital.io{{ page.url }}","inLanguage":"{{ lang_html }}"}
 </script>
 {%- endif %}
 </head>
@@ -169,10 +177,13 @@
 
 <header class="bar">
   <div class="wrap">
-    <a href="/" aria-label="{{ b.header.logo_label | escape }}"><svg class="bar__mark" viewBox="0 0 356 74" role="img" aria-label="{{ b.header.wordmark_label | escape }}"><use href="#wm"/></svg></a>
+    <a href="{{ url_home }}" aria-label="{{ b.header.logo_label | escape }}"><svg class="bar__mark" viewBox="0 0 356 74" role="img" aria-label="{{ b.header.wordmark_label | escape }}"><use href="#wm"/></svg></a>
     <nav aria-label="Main">
-      <a class="here" href="/blog/"{% if page.url == "/blog/" %} aria-current="page"{% endif %}>{{ b.header.blog | escape }}</a>
-      <a class="btn" href="/#walk-through">{{ b.header.cta | escape }}</a>
+      <a class="here" href="{{ url_blog }}"{% if page.url == url_blog %} aria-current="page"{% endif %}>{{ b.header.blog | escape }}</a>
+{%- if pair_url %}
+      <a class="lang" href="{{ pair_url }}" lang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" hreflang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" aria-label="{{ b.header.lang_switch_label | escape }}">{{ b.header.lang_switch | escape }}</a>
+{%- endif %}
+      <a class="btn" href="{{ url_walk }}">{{ b.header.cta | escape }}</a>
     </nav>
   </div>
 </header>
@@ -185,8 +196,8 @@
   <div class="wrap">
     <svg viewBox="0 0 356 74" role="img" aria-label="{{ b.footer.wordmark_label | escape }}"><use href="#wm"/></svg>
     <span class="sel">{{ b.footer.email | escape }}</span>
-    <a href="/blog/">{{ b.footer.blog | escape }}</a>
-    <a href="/privacy/"{% if page.url == "/privacy/" %} aria-current="page"{% endif %}>{{ b.footer.privacy | escape }}</a>
+    <a href="{{ url_blog }}">{{ b.footer.blog | escape }}</a>
+    <a href="{{ url_privacy }}"{% if page.url == url_privacy %} aria-current="page"{% endif %}>{{ b.footer.privacy | escape }}</a>
   </div>
 </footer>
 

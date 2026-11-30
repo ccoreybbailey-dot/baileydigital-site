@@ -1,0 +1,48 @@
+# The words on the FRENCH Blog pages (/fr/blogue/, its posts), same shape as
+# _data/blog.yml.
+#
+# Differences from the English file, on purpose:
+#   - translated: NEW. Shown under the byline of every French post (Corey's
+#     rule 11-30): a French post never implies he writes French.
+#   - lang_switch: NEW. Goes to the same post in English.
+#   - Dates: the English layout prints the month with Jekyll's %B, which is
+#     English only. French needs its own month names (janvier ... décembre)
+#     and the day first, lowercase: "29 novembre 2026".
+#   - Tags: "Work" = Travail, "Mind" = Esprit, "Work and mind" = Travail et esprit.
+
+# ---------- the top bar, on every Blog page ----------
+header:
+  logo_label: "BaileyDigital, accueil"         # read aloud by screen readers
+  wordmark_label: "BaileyDigital"              # read aloud by screen readers
+  blog: "Blogue"
+  cta: "Réserver une visite gratuite"
+  lang_switch: "EN"                            # NEW
+  lang_switch_label: "Read this page in English"   # read aloud; stays English on purpose
+
+# ---------- the listing: the navy band ----------
+title: "Travail clair, esprit clair"
+description: "Corey Bailey parle des outils qu’il bâtit pour les entreprises de construction, et de la réflexion qui rend le travail plus clair."
+tags:
+  - name: "Travail"
+    about: "outils, systèmes, gestion d’équipe"
+  - name: "Esprit"
+    about: "la réflexion derrière tout ça"
+
+# ---------- the listing: under the band ----------
+read_post: "Lire l’article"
+more: "Les nouveaux articles arrivent ici au fil de l’écriture."
+
+# ---------- a post ----------
+back: "Retour au blogue"
+min_read: "min de lecture"                     # after the number: "3 min de lecture"
+author: "Corey Bailey"
+byline_place: "Cantons-de-l’Est, Québec"
+translated: "Traduit de l’anglais"             # NEW, under the byline
+end_cta: "Réserver une visite gratuite"
+
+# ---------- the footer, on every Blog page ----------
+footer:
+  wordmark_label: "BaileyDigital"              # read aloud by screen readers
+  email: "corey@baileydigital.io"
+  blog: "Blogue"
+  privacy: "Confidentialité"

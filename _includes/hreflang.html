@@ -1,0 +1,7 @@
+{%- comment -%} The language pair for search engines: English, French (Canada),
+and English as the default. Needs _includes/lang-pair.html first. {%- endcomment -%}
+{%- if url_en and url_fr %}
+<link rel="alternate" hreflang="en" href="https://baileydigital.io{{ url_en }}">
+<link rel="alternate" hreflang="fr-CA" href="https://baileydigital.io{{ url_fr }}">
+<link rel="alternate" hreflang="x-default" href="https://baileydigital.io{{ url_en }}">
+{%- endif -%}

@@ -1,0 +1,97 @@
+---
+# The French thanks page. noindex, and out of the sitemap (_config.yml).
+en_url: /thanks/
+---
+{% include lang.html -%}
+{%- include lang-pair.html -%}
+<!doctype html>
+<html lang="{{ lang_html }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ h.thanks.title | escape }}</title>
+<meta name="robots" content="noindex">{% include hreflang.html %}
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+<!--
+  Where the walk-through form on the FRENCH home page lands after Web3Forms
+  has sent it (the form's redirect). A copy of thanks/index.html in French:
+  same font, tokens and header, nothing else on it, no script. Its words
+  are in _data/home.fr.yml (thanks); asset paths are absolute.
+-->
+<style>
+  @font-face {
+    font-family: "Libre Franklin";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url(/fonts/libre-franklin-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  :root {
+    --paper: #FFFFFF;
+    --ink: #16181C;
+    --pencil: #5A5F68;
+    --rule: #D7DADF;
+    --ballpoint: #2A47B8;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Libre Franklin", "Helvetica Neue", Helvetica, sans-serif;
+  }
+  a { color: var(--ballpoint); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 3px solid var(--ballpoint); outline-offset: 3px; }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  .soft { color: var(--pencil); }
+  .hit { display: inline-block; padding-block: 11px; margin-block: -11px; }
+
+  header.wrap { padding-block: 20px; }
+  /* The wordmark SVG is drawn at 60px type: in em here so it scales with the
+     font-size. Its text baseline (y 46 of 74) sits on the line's baseline and
+     the negative margin keeps the pen line below it out of the layout. */
+  .wordmark { font-size: 20px; line-height: 26px; }
+  .wordmark img {
+    display: inline; width: auto; height: calc(74em / 60);
+    margin: 0 0 calc(-28em / 60) calc(-2em / 60); vertical-align: baseline;
+  }
+
+  main.wrap { padding-top: 48px; padding-bottom: 72px; }
+  h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
+  .desc { margin: 8px 0 0; font-size: 17px; line-height: 26px; }
+  .back { margin: 24px 0 0; font-size: 17px; line-height: 26px; }
+
+  @media (min-width: 960px) {
+    .wrap { max-width: 1200px; padding: 0 48px; }
+    header.wrap { padding-block: 28px; }
+    .wordmark { font-size: 22px; line-height: 28px; }
+    main.wrap { padding-top: 96px; padding-bottom: 120px; }
+    h1 { font-size: 36px; line-height: 44px; }
+    .desc { max-width: 640px; font-size: 18px; line-height: 28px; }
+    .back { margin-top: 32px; font-size: 18px; line-height: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <span class="wordmark"><img src="/img/wordmark.svg" width="356" height="74" alt="BaileyDigital"></span>
+</header>
+
+<main class="wrap">
+  <h1>{{ h.thanks.heading | escape }}</h1>
+  <p class="desc soft">{{ h.thanks.text | escape }}</p>
+  <p class="back"><a class="hit" href="{{ url_home }}">{{ h.thanks.back | escape }}</a></p>
+</main>
+
+<script defer src="/js/cf-beacon.min.js" data-cf-beacon='{"token": "234b827a022244f7b3ee44b6e63d215c"}'></script>
+</body>
+</html>

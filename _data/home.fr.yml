@@ -1,0 +1,304 @@
+# Every word on the FRENCH home page (/fr/), top to bottom, same shape as
+# _data/home.yml so the same layout reads either file.
+#
+# Differences from the English file, on purpose:
+#   - meta: NEW. The English title and description are hard-coded in
+#     index.html (and the description is still Revision 4's old headline).
+#     The French needs its own; the build reads them from here.
+#   - close.paragraphs: one NEW line, the second paragraph: the visit is
+#     in English for now, email can be French (Corey's rule, 11-21).
+#   - close.paragraphs and meta follow copy.md Revision 7 (approved 11-30), not
+#     the live English.
+#   - French runs ~15-20% longer. The phone's five messages and the struck
+#     phrases have fixed space: check they still fit at 390 and 1440.
+#   - The ChantierLog screenshots should be the app in French if they exist.
+#
+# Same editing rules as the English file: text between double quotes, curly
+# apostrophes, ~~like this~~ for what the pen line crosses out. The spaces
+# before : ? ! ; are non-breaking; keep them that way.
+
+# ---------- meta (NEW: title and description for search and link previews) ----------
+meta:
+  title: "BaileyDigital — Corey Bailey"
+
+  description: "Gérer une entreprise de construction, c’est le chaos. Je vous aide à y voir clair, en commençant par une visite gratuite."
+
+
+# ---------- the top bar ----------
+header:
+  logo_label: "BaileyDigital, retour en haut"   # read aloud by screen readers
+  wordmark_label: "BaileyDigital"              # read aloud by screen readers
+  blog: "Blogue"
+
+  cta: "Réserver une visite gratuite"
+
+  lang_switch: "EN"                            # NEW: goes to the same page in English
+  lang_switch_label: "Read this page in English"   # read aloud; stays English on purpose
+
+# ---------- 1 · hero: the owner's phone at 7pm ----------
+hero:
+  name: "Je m’appelle Corey Bailey."
+
+  headline: "Gérer une entreprise de construction, c’est le chaos. Je vous aide à y voir clair."
+
+  sub: "Cantons-de-l’Est, Québec."
+
+  cta: "Réserver une visite gratuite"
+
+  cta_note: "Avant de bâtir quoi que ce soit, je vous dis franchement si ça vaut la peine."   # under the button
+  # The lock screen. Names and messages are made-up examples, not real people.
+  lock_time: "19:04"
+
+  lock_date: "mardi 18 novembre"
+
+  messages:
+    - sender: "Marc"
+
+      time: "19:02"
+
+      icon: msg
+      before: "~~On a fini à 4h40. Étienne est parti à 3h.~~"
+
+      after: "Heures notées depuis les téléphones de l’équipe."
+
+    - sender: "Rappels"
+
+      time: "18:50"
+
+      icon: reminder
+      before: "~~Relancer la soumission Gagnon. Envoyée il y a 3 jours.~~"
+
+      after: "La relance est partie toute seule."
+
+    - sender: "Kevin"
+
+      time: "18:41"
+
+      icon: msg
+      before: "~~On est sur quel chantier demain ?~~"
+
+      after: "Les chantiers de demain sont partis à l’équipe à 17 h."
+
+    - sender: "Julie, cliente patio"
+
+      time: "18:20"
+
+      icon: msg
+      before: "~~Bonjour ! Avez-vous envoyé la facture ?~~"
+
+      after: "Facture envoyée dès que les travaux ont été marqués terminés."
+
+    - sender: "Téléphone"
+
+      time: "18:12"
+
+      icon: call
+      before: "~~Appel manqué. Nouveau numéro, pas de message.~~"
+
+      after: "Réponse par texto, avec un lien pour demander une soumission."
+
+
+# ---------- 2 · where things get lost ----------
+lost:
+  - "J’ai passé dix ans dans des équipes sur les chantiers, et je sais tout ce qui vous tombe dessus : l’équipe, les clients, le matériel, la facturation."
+
+  - "Je mets en place des systèmes qui vous enlèvent cette charge et qui automatisent ce qui peut rouler tout seul,"
+
+  - "pour que le lundi matin ne soit plus une course."
+
+
+# ---------- 3 · ChantierLog (pinned) ----------
+chantierlog:
+  heading: "ChantierLog"
+
+  link: "chantierlog.ca"
+
+  rows:
+    - heading: "Sur le chantier"
+
+      before: "~~Une fiche papier en fin de journée, crayon à la main.~~"
+
+      after: "Les chefs d’équipe remplissent la journée sur leur téléphone, même là où il n’y a pas de réseau."
+
+    - heading: "Lundi matin"
+
+      before: "~~Quelqu’un au bureau qui court après les heures.~~"
+
+      after: "La semaine arrive toute seule dans la boîte courriel du bureau, sans courir après personne."
+
+  phone_alt: "La fiche de la journée de l’équipe dans ChantierLog, sur un téléphone : les chantiers, les heures et qui était sur chacun."
+
+  phone_caption: "La fiche de la journée de l’équipe, sur un téléphone."
+
+  email_alt: "Le courriel hebdomadaire de ChantierLog : les heures de la semaine par chantier et par personne."
+
+  email_caption: "Le courriel de la semaine, que le bureau lit le lundi."
+
+
+# ---------- 3b · ChantierLog's story and the demo video ----------
+story:
+  text: "Une application de rapports de chantier. À la fin de chaque journée, je remplissais une fiche papier, crayon à la main, et c’était vraiment pénible. Alors j’ai bâti l’application que je voulais : plus facile à remplir pour les chefs d’équipe, et plus facile pour le bureau à recevoir et à classer pour la facturation. Elle a été testée en projet pilote dans l’entreprise de paysagement et d’excavation où je travaille."
+
+  video_caption: "Une démonstration de l’application."
+
+
+# ---------- 4 · What I offer (the blue band, sideways) ----------
+offers:
+  heading: "Ce que j’offre"
+
+  lead: "Des outils bâtis autour de votre façon de travailler, pas une application générique qu’il faut contourner."
+
+  items:
+    - title: "Vos formulaires papier, en application."
+
+      text: "Feuilles de temps, rapports journaliers et listes de vérification, transformés en une application simple que votre équipe remplit sur son téléphone. Les heures sont facturées comme il faut, et la semaine ne se reconstitue plus de mémoire."
+
+    - title: "Des soumissions qui partent, et qui sont relancées."
+
+      text: "Après le rendez-vous chez le client, la soumission part pendant que tout est encore frais, et une relance part toute seule si vous n’avez pas de nouvelles."
+
+    - title: "Vos outils qui se parlent."
+
+      text: "Je relie les logiciels que vous utilisez déjà, pour que l’information soit entrée une seule fois et se rende là où elle doit aller."
+
+    - title: "Le travail répétitif, fait tout seul."
+
+      text: "Factures, rappels et suivis aux clients qui partent d’eux-mêmes, pour que vos clients sachent où en sont les choses sans avoir à appeler."
+
+    - title: "La semaine en un coup d’œil."
+
+      text: "Un seul endroit pour voir les heures, les chantiers et ce qui reste à faire, pour que la journée soit planifiée et que rien ne soit oublié."
+
+    - title: "Des conseils francs sur l’IA."
+
+      text: "Où elle vous ferait vraiment gagner du temps, et où non. J’ai intégré des fonctions d’IA dans ma propre application et je les ai retirées quand elles ne tenaient pas la route, alors vous aurez une réponse franche."
+
+
+# ---------- 5 · Second Pass, and what I cut ----------
+# The app itself is in English; its screenshots stay as they are.
+second_pass:
+  heading: "Second Pass"
+
+  link: "secondpass.app"
+
+  body: "Une application iPhone que j’ai conçue et bâtie. Ça faisait beaucoup trop longtemps que je faisais défiler des vidéos quand une est passée qui disait, en gros, va faire quelque chose de ta vie. Elle ne disait rien de révolutionnaire, et c’est là que j’ai compris qu’on le sait déjà. On a juste besoin de se le faire rappeler. Alors j’ai bâti une application qui vous le rappelle dans vos propres mots : vous lui parlez, et plus tard, elle vous les fait réentendre. Elle est en test auprès de ses premiers utilisateurs."
+
+  lesson: "C’est là que j’ai appris à couper ce qui ne marche pas, même une fois que c’est bâti."
+
+  cuts_label: "Ce que j’ai coupé, et pourquoi"   # read aloud by screen readers
+  cuts_head_what: "Ce que j’ai coupé"
+
+  cuts_head_why: "Pourquoi"
+
+  cuts:
+    - what: "~~Deux fonctions d’IA que j’avais déjà bâties~~"
+
+      why: "Elles échouaient sur les enregistrements qui comptaient le plus."
+
+    - what: "~~Une fonction pour les longs enregistrements~~"
+
+      why: "J’ai mesuré mes propres enregistrements. Ils étaient courts, donc ce n’était pas nécessaire."
+
+    - what: "~~La saisie au clavier~~"
+
+      why: "Je ne m’en servais jamais."
+
+  recording_alt: "Second Pass pendant un enregistrement."
+
+  recording_caption: "Enregistrement."
+
+  choosing_alt: "Second Pass, au moment de choisir quelles parties d’un enregistrement reviennent."
+
+  choosing_caption: "Choisir ce qui revient."
+
+
+# ---------- 6 · How I work ----------
+how:
+  heading: "Ma façon de travailler"
+
+  items:
+    - title: "Étape par étape"
+
+      text: "La plupart des clients voient le résultat final, mais pas comment on s’y rend. Alors je les accompagne étape par étape et je réponds aux questions en chemin. Le logiciel, c’est pareil."
+
+    - title: "Faire plus petit"
+
+      text: "J’aime mieux réduire un projet et qu’il serve que livrer quelque chose d’impressionnant que personne n’ouvre."
+
+    - title: "Une seule personne"
+
+      text: "Je m’occupe du design et des décisions sur le produit. Le développement passe par des outils d’IA que je dirige, alors le design et le développement viennent de la même personne."
+
+
+# ---------- 6b · About me ----------
+about:
+  photo_alt: "Corey Bailey."
+
+  heading: "À propos"
+
+  paragraphs:
+    - "Je suis un gars de chantier qui bâtit des outils pour un travail clair et un esprit clair."
+
+    - "J’ai commencé à bâtir des produits en avril 2026. Comme je viens des chantiers, il m’est arrivé de douter de mes capacités. Je construis des choses et je conduis de la machinerie lourde ; comment est-ce que ça se transpose au développement de logiciels ? Je connais le métier, je connais le monde, et aujourd’hui, c’est plus important que de savoir coder."
+
+    - "Mon but, c’est d’aider les entreprises de construction à mieux fonctionner, que ce soit la communication entre les équipes, le suivi des demandes de clients ou les courriels. C’est votre problème que je règle, avec des systèmes simples qu’un humain fatigué va vraiment utiliser."
+
+  # The last paragraph. Only blog_link is the link (to /fr/blogue/).
+  blog_lead: "J’écris aussi sur l’autre côté de moi, plus réfléchi, sur le"
+
+  blog_link: "blogue"
+
+  blog_tail: "."
+
+
+# ---------- 7 · the close: the walk-through and its form ----------
+close:
+  line: "Une équipe plus calme, et des clients qui savent ce qui se passe."
+
+  heading: "Réserver une visite gratuite"
+
+  paragraphs:
+    - "Je passe une matinée avec votre équipe et votre bureau, à regarder comment l’information se rend du chantier au bureau : les heures, le matériel, les photos, ce qui a été fait. Je ne suis pas là pour vous vendre un logiciel, et je n’arrive pas avec une réponse. La trouver, c’est mon travail."
+    - "Pour l’instant, la visite se fait en anglais. Par courriel, on peut s’écrire en français."   # NEW, French page only
+    - "D’ici trois jours, vous recevez une page : ce que j’ai vu, les deux ou trois problèmes qui vous coûtent le plus, la solution par laquelle je commencerais, et un prix fixe pour la mettre en place. Sans engagement. Et si ça ne vaut pas la peine d’être bâti, je vous le dis aussi."
+    - "La visite est gratuite pour les trois premières entreprises."
+    - "Si vous allez de l’avant, je mets en place cette solution au prix indiqué sur la page. Ensuite, des frais mensuels couvrent l’hébergement, le soutien et les petits changements."
+  form_chase: "Qu’est-ce que votre équipe perd du temps à aller chercher ?"
+
+  form_update: "Comment tenez-vous vos clients au courant en ce moment ?"
+
+  form_size: "Combien de personnes dans votre équipe ?"
+
+  form_name: "Nom"
+
+  form_email: "Courriel"
+
+  button: "Réserver une visite gratuite"
+
+  # The line under the button. Only privacy_link is the link (to /fr/confidentialite/).
+  privacy_lead: "Ce qu’on fait de ces renseignements :"
+
+  privacy_link: "Confidentialité"
+
+
+# ---------- footer ----------
+footer:
+  wordmark_label: "BaileyDigital"              # read aloud by screen readers
+  email: "corey@baileydigital.io"
+
+  blog: "Blogue"
+
+  privacy: "Confidentialité"
+
+
+# ---------- the thanks page (/fr/merci/), where the French form lands ----------
+# NEW here: the English thanks page has its words in thanks/index.html.
+thanks:
+  title: "Merci — BaileyDigital"
+
+  heading: "Merci, c’est envoyé."
+
+  text: "Je lis vos réponses et je vous reviens par courriel."
+
+  back: "Retour à baileydigital.io"
+

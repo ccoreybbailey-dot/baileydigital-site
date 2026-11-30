@@ -1,0 +1,35 @@
+{%- comment -%}
+  The page's language, its word files and its addresses. Every layout
+  includes this first. A page is French when it has lang: fr (everything
+  under fr/ and every post in _blogue/ gets it from _config.yml);
+  otherwise it is English.
+
+  Sets:
+    lang_fr      true on French pages
+    lang_html    the <html lang> value: en or fr-CA
+    h, b         the words: _data/home.yml and _data/blog.yml, or
+                 _data/home.fr.yml and _data/blog.fr.yml
+    url_home, url_blog, url_privacy, url_walk
+                 the addresses in the page's own language
+
+  Outputs nothing.
+{%- endcomment -%}
+{%- if page.lang == "fr" -%}
+  {%- assign lang_fr = true -%}
+  {%- assign lang_html = "fr-CA" -%}
+  {%- assign h = site.data.homefr -%}
+  {%- assign b = site.data.blogfr -%}
+  {%- assign url_home = "/fr/" -%}
+  {%- assign url_blog = "/fr/blogue/" -%}
+  {%- assign url_privacy = "/fr/confidentialite/" -%}
+  {%- assign url_walk = "/fr/#walk-through" -%}
+{%- else -%}
+  {%- assign lang_fr = false -%}
+  {%- assign lang_html = "en" -%}
+  {%- assign h = site.data.home -%}
+  {%- assign b = site.data.blog -%}
+  {%- assign url_home = "/" -%}
+  {%- assign url_blog = "/blog/" -%}
+  {%- assign url_privacy = "/privacy/" -%}
+  {%- assign url_walk = "/#walk-through" -%}
+{%- endif -%}

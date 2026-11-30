@@ -1,0 +1,14 @@
+{%- comment -%}
+  A post's date, in the page's language. English: "29 November 2026"
+  (Jekyll's %B). French: "29 novembre 2026", day first, month lowercase,
+  "1er" on the 1st. Needs lang_fr from _includes/lang.html.
+  d  the date
+{%- endcomment -%}
+{%- if lang_fr -%}
+  {%- assign date_months = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre" | split: " " -%}
+  {%- assign date_day = include.d | date: "%-d" -%}
+  {%- assign date_month = include.d | date: "%-m" | minus: 1 -%}
+  {%- if date_day == "1" %}1er{% else %}{{ date_day }}{% endif %} {{ date_months[date_month] }} {{ include.d | date: "%Y" -}}
+{%- else -%}
+  {{ include.d | date: '%-d %B %Y' }}
+{%- endif -%}

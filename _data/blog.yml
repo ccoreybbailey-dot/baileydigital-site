@@ -9,6 +9,8 @@ header:
   wordmark_label: "BaileyDigital"              # read aloud by screen readers
   blog: "Blog"
   cta: "Book a free walk-through"
+  lang_switch: "FR"                            # goes to the same page in French
+  lang_switch_label: "Lire cette page en français"   # read aloud by screen readers; French on purpose
 
 # ---------- the listing: the navy band ----------
 title: "Clear work, clear mind"

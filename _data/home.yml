@@ -20,6 +20,8 @@ header:
   wordmark_label: "BaileyDigital"              # read aloud by screen readers
   blog: "Blog"
   cta: "Book a free walk-through"
+  lang_switch: "FR"                            # goes to the same page in French
+  lang_switch_label: "Lire cette page en français"   # read aloud by screen readers; French on purpose
 
 # ---------- 1 · hero: the owner's phone at 7pm ----------
 hero:
@@ -156,9 +158,10 @@ close:
   line: "A calmer team, and clients who know what’s going on."
   heading: "Book a free walk-through"
   paragraphs:
-    - "I come by, or we talk on a call if you’re not nearby. I’ll ask where things get lost: with your clients, with your team, between the job and the office. Then I’ll ask to see how it’s done now, whether that’s a paper form, a group chat or a spreadsheet."
-    - "Within a few days you get one to three options in writing, each with what it would cost and how long it would take. No obligation. And if it isn’t worth building, I’ll tell you that too."
-    - "If you go ahead, the first step is a clickable prototype, a small paid job, so you can see how it will work, and try it, before anything gets built."
+    - "I spend a morning with your crew and your office, and watch how information gets from the job to the office: hours, material, photos, what got done. I’m not selling you software, and I don’t come in with an answer. Finding it is the job."
+    - "Within three days you get one page: what I saw, the two or three problems costing you the most, the fix I’d start with, and a fixed price for it. No obligation. And if it isn’t worth building, I’ll tell you that too."
+    - "The walk-through is free for the first three companies."
+    - "If you go ahead, I set up that fix at the price on the page. After that, a monthly fee covers hosting, support and small changes."
   # The form's questions. Changing a label here does not change what the
   # email to Corey calls the answer (that's the field's name, in index.html).
   form_chase: "What does your team spend time chasing?"

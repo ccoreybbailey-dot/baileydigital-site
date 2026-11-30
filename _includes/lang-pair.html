@@ -1,0 +1,30 @@
+{%- comment -%}
+  The same page in the other language, for the language switch and the
+  hreflang tags. A French page names its English pair with en_url; an
+  English page finds the French page or post whose en_url is its own
+  address. Needs lang_fr from _includes/lang.html.
+
+  Sets pair_url (the other language's address, empty if none), url_en and
+  url_fr (this page's pair, both set only when the pair exists). Outputs
+  nothing.
+{%- endcomment -%}
+{%- assign pair_url = nil -%}
+{%- assign url_en = nil -%}
+{%- assign url_fr = nil -%}
+{%- if lang_fr -%}
+  {%- if page.en_url -%}
+    {%- assign pair_url = page.en_url -%}
+    {%- assign url_en = page.en_url -%}
+    {%- assign url_fr = page.url -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign pair_doc = site.pages | where: "en_url", page.url | first -%}
+  {%- unless pair_doc -%}
+    {%- assign pair_doc = site.blogue | where: "en_url", page.url | first -%}
+  {%- endunless -%}
+  {%- if pair_doc -%}
+    {%- assign pair_url = pair_doc.url -%}
+    {%- assign url_en = page.url -%}
+    {%- assign url_fr = pair_doc.url -%}
+  {%- endif -%}
+{%- endif -%}

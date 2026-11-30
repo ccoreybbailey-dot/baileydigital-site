@@ -7,8 +7,17 @@ permalink: /blog/:title/
 plugins:
   - jekyll-feed
   - jekyll-sitemap
+# The French posts are their own collection, so site.posts, the English listing
+# and the English feed stay English only. Each French post names its English
+# pair with en_url, and its address with permalink.
+collections:
+  blogue:
+    output: true
 feed:
   path: blog/feed.xml
+  collections:
+    blogue:
+      path: "/fr/blogue/feed.xml"
 markdown: kramdown
 # thanks/ is noindex, so it stays out of the sitemap too.
 defaults:
@@ -16,3 +25,19 @@ defaults:
       path: "thanks"
     values:
       sitemap: false
+# The French site: every page under fr/ is French (_includes/lang.html reads
+# lang). There is no site-wide lang. fr/merci/ is noindex, like thanks/.
+  - scope:
+      path: "fr"
+    values:
+      lang: fr
+  - scope:
+      path: "fr/merci"
+    values:
+      sitemap: false
+  - scope:
+      path: ""
+      type: "blogue"
+    values:
+      layout: post
+      lang: fr

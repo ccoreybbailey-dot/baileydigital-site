@@ -1,0 +1,13 @@
+---
+layout: blog
+---
+{%- comment -%} A legal page (the French privacy page, fr/confidentialite/):
+the same markup as privacy/index.html, in the post's reading column. The
+words are the page's own Markdown; title and updated from its front matter. {%- endcomment %}
+<article class="post legal" aria-labelledby="privacy-title">
+  <h1 id="privacy-title">{{ page.title | escape }}</h1>
+  <p class="post__meta"><time datetime="{{ page.updated_iso }}">{{ page.updated | escape }}</time></p>
+  <div class="body">
+{{ content }}
+  </div>
+</article>
