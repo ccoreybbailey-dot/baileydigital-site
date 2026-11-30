@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://baileydigital.io{{ page.url }}">
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ description | escape }}">
-<meta property="og:image" content="https://baileydigital.io/og.png">
+<meta property="og:image" content="https://baileydigital.io/{% if lang_fr %}og-fr.png{% else %}og.png{% endif %}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BaileyDigital. I’m Corey Bailey. I design and build apps for small businesses.">
+<meta property="og:image:alt" content="BaileyDigital. {{ h.hero.name | escape }} {{ h.hero.headline | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title | escape }}">
 <meta name="twitter:description" content="{{ description | escape }}">
-<meta name="twitter:image" content="https://baileydigital.io/og.png">
+<meta name="twitter:image" content="https://baileydigital.io/{% if lang_fr %}og-fr.png{% else %}og.png{% endif %}">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
@@ -35,9 +35,10 @@
   approved draft, blog-redesign/blog.html (handoff.md amendment 2026-11-20
   §S2), as two normal pages.
   Rules for these pages: the words are Corey's, as written; the words
-  around the posts are in _data/blog.yml. No script, no animation, no
-  transitions. The ending sits after the post, never beside it: no
-  sidebar, related posts, share buttons or sign-up. Light only, like the
+  around the posts are in _data/blog.yml. No animation but the phone bar's
+  crossfade. Besides the visit counter, the one script is js/bar.js, which
+  swaps the phone bar between Blog and the button. The ending sits after
+  the post, never beside it: no sidebar, related posts, share buttons or sign-up. Light only, like the
   rest of the site. The JSON-LD block below is data for search engines,
   not a script.
 -->
@@ -87,14 +88,24 @@
   .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 3px; background: var(--pen); color: var(--white);
     font: 500 15px/1 var(--font); text-decoration: none; }
   .btn:hover { background: #22399A; }
-  @media (max-width: 520px) { .bar nav .here { display: none; } .bar .btn { min-height: 40px; padding: 0 14px; font-size: 14px; } .bar__mark { height: 22px; } }
   /* the language switch (FR / EN): the same page in the other language, styled like the Blog link */
   .bar nav .lang { color: var(--ink); text-decoration: none; font-weight: 600; }
-  /* PENDING CCO: the phone bar. With the switch shown, the bar stops fitting at 406px (English)
-     and 424px (French), and in French again from 521px (where Blogue comes back) to 549px,
-     measured 2026-11-30. Hidden at those widths, with a margin, until the CCO decides.
-     Its own rule, not .here: it must stay independent of the rule that hides Blog. */
-  @media (max-width: 432px), (min-width: 521px) and (max-width: 557px) { .bar nav .lang { display: none; } }
+  /* Phones: at the top of the page the bar holds Blog and the switch; once the page title has left
+     the screen (js/bar.js sets .is-reading), the bar's button takes their place. Hidden items are
+     visibility:hidden, so they can't be focused or tapped. A short crossfade; instant with Reduce
+     Motion. Above 560px all of them show. */
+  .bar__links { display: contents; }
+  @media (max-width: 560px) {
+    .bar .btn { min-height: 40px; padding: 0 14px; font-size: 14px; } .bar__mark { height: 22px; }
+    .bar nav { display: grid; align-items: center; justify-items: end; }
+    .bar__links { display: flex; align-items: center; gap: 22px; grid-area: 1 / 1; transition: opacity 200ms ease, visibility 200ms; }
+    .bar nav .btn { grid-area: 1 / 1; transition: opacity 200ms ease, visibility 200ms; }
+    .bar:not(.is-reading) nav .btn, .bar.is-reading .bar__links { opacity: 0; visibility: hidden; }
+  }
+  @media (max-width: 560px) and (prefers-reduced-motion: reduce) { .bar__links, .bar nav .btn { transition: none; } }
+  /* the bar's button stays on one line from 360px up: narrower side padding first, then a smaller wordmark */
+  @media (max-width: 384px) { .bar .btn { padding: 0 8px; } }
+  @media (max-width: 376px) { .bar__mark { height: 20px; } }
 
   /* the logo's pen line, drawn still under a title */
   .penned { position: relative; display: inline; }
@@ -159,7 +170,7 @@
 </style>
 {%- if page.layout == 'post' %}
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"Corey Bailey","url":"https://baileydigital.io/"},"publisher":{"@type":"Organization","name":"BaileyDigital","url":"https://baileydigital.io/","logo":"https://baileydigital.io/logo.png"},"image":"https://baileydigital.io/og.png","mainEntityOfPage":"https://baileydigital.io{{ page.url }}","inLanguage":"{{ lang_html }}"}
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ page.description | jsonify }},"datePublished":"{{ page.date | date: '%Y-%m-%d' }}","author":{"@type":"Person","name":"Corey Bailey","url":"https://baileydigital.io/"},"publisher":{"@type":"Organization","name":"BaileyDigital","url":"https://baileydigital.io/","logo":"https://baileydigital.io/logo.png"},"image":"https://baileydigital.io/{% if lang_fr %}og-fr.png{% else %}og.png{% endif %}","mainEntityOfPage":"https://baileydigital.io{{ page.url }}","inLanguage":"{{ lang_html }}"}
 </script>
 {%- endif %}
 </head>
@@ -178,11 +189,13 @@
 <header class="bar">
   <div class="wrap">
     <a href="{{ url_home }}" aria-label="{{ b.header.logo_label | escape }}"><svg class="bar__mark" viewBox="0 0 356 74" role="img" aria-label="{{ b.header.wordmark_label | escape }}"><use href="#wm"/></svg></a>
-    <nav aria-label="Main">
+    <nav aria-label="{% if lang_fr %}Navigation principale{% else %}Main{% endif %}">
+      <span class="bar__links">
       <a class="here" href="{{ url_blog }}"{% if page.url == url_blog %} aria-current="page"{% endif %}>{{ b.header.blog | escape }}</a>
 {%- if pair_url %}
       <a class="lang" href="{{ pair_url }}" lang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" hreflang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" aria-label="{{ b.header.lang_switch_label | escape }}">{{ b.header.lang_switch | escape }}</a>
 {%- endif %}
+      </span>
       <a class="btn" href="{{ url_walk }}">{{ b.header.cta | escape }}</a>
     </nav>
   </div>
@@ -201,6 +214,7 @@
   </div>
 </footer>
 
+<script defer src="/js/bar.js"></script>
 <script defer src="/js/cf-beacon.min.js" data-cf-beacon='{"token": "234b827a022244f7b3ee44b6e63d215c"}'></script>
 </body>
 </html>

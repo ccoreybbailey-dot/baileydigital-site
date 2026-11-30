@@ -3,7 +3,7 @@
 #
 # Differences from the English file, on purpose:
 #   - meta: NEW. The English title and description are hard-coded in
-#     index.html (and the description is still Revision 4's old headline).
+#     index.html.
 #     The French needs its own; the build reads them from here.
 #   - close.paragraphs: one NEW line, the second paragraph: the visit is
 #     in English for now, email can be French (Corey's rule, 11-21).
@@ -33,7 +33,7 @@ header:
   cta: "Réserver une visite gratuite"
 
   lang_switch: "EN"                            # NEW: goes to the same page in English
-  lang_switch_label: "Read this page in English"   # read aloud; stays English on purpose
+  lang_switch_label: "EN, read this page in English"   # read aloud; starts with the visible "EN" (WCAG 2.5.3); English on purpose, marked lang="en"
 
 # ---------- 1 · hero: the owner's phone at 7pm ----------
 hero:

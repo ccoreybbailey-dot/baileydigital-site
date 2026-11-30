@@ -13,11 +13,10 @@ plugins:
 collections:
   blogue:
     output: true
+# The French feed is its own template, fr/blogue/feed.xml (jekyll-feed's
+# subtitle is always the site's English description).
 feed:
   path: blog/feed.xml
-  collections:
-    blogue:
-      path: "/fr/blogue/feed.xml"
 markdown: kramdown
 # thanks/ is noindex, so it stays out of the sitemap too.
 defaults:

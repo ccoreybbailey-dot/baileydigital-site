@@ -17,7 +17,7 @@ header:
   blog: "Blogue"
   cta: "Réserver une visite gratuite"
   lang_switch: "EN"                            # NEW
-  lang_switch_label: "Read this page in English"   # read aloud; stays English on purpose
+  lang_switch_label: "EN, read this page in English"   # read aloud; starts with the visible "EN" (WCAG 2.5.3); English on purpose, marked lang="en"
 
 # ---------- the listing: the navy band ----------
 title: "Travail clair, esprit clair"

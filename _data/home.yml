@@ -21,7 +21,7 @@ header:
   blog: "Blog"
   cta: "Book a free walk-through"
   lang_switch: "FR"                            # goes to the same page in French
-  lang_switch_label: "Lire cette page en français"   # read aloud by screen readers; French on purpose
+  lang_switch_label: "FR, lire cette page en français"   # read aloud; starts with the visible "FR"; French on purpose, marked lang="fr-CA"
 
 # ---------- 1 · hero: the owner's phone at 7pm ----------
 hero:

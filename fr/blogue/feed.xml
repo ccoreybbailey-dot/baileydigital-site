@@ -1,0 +1,37 @@
+---
+# The French posts' Atom feed, written by hand on the model of jekyll-feed's
+# own (the English feed, blog/feed.xml, is generated). Title and subtitle
+# from _data/blog.fr.yml; the posts are in _blogue/.
+layout: null
+sitemap: false
+---
+{%- assign b = site.data.blogfr -%}
+{%- assign posts = site.blogue | sort: "date" | reverse -%}
+{%- assign cdata_end_token = "]]>" -%}
+{%- assign cdata_end_token_escaped = "]]]]><![CDATA[>" -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="fr-CA">
+<generator uri="https://jekyllrb.com/" version="{{ jekyll.version }}">Jekyll</generator>
+<link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+<link href="{{ '/fr/blogue/' | absolute_url }}" rel="alternate" type="text/html" hreflang="fr-CA" />
+<updated>{{ site.time | date_to_xmlschema }}</updated>
+<id>{{ page.url | absolute_url | xml_escape }}</id>
+<title type="html">BaileyDigital | {{ b.header.blog | xml_escape }}</title>
+<subtitle>{{ b.description | xml_escape }}</subtitle>
+<author><name>{{ site.author | xml_escape }}</name></author>
+{%- for post in posts limit: 10 %}
+{%- assign post_title = post.title | smartify | strip_html | normalize_whitespace | xml_escape %}
+<entry xml:lang="fr-CA">
+<title type="html">{{ post_title }}</title>
+<link href="{{ post.url | absolute_url }}" rel="alternate" type="text/html" title="{{ post_title }}" />
+<published>{{ post.date | date_to_xmlschema }}</published>
+<updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+<id>{{ post.url | absolute_url | xml_escape }}</id>
+<content type="html" xml:base="{{ post.url | absolute_url | xml_escape }}"><![CDATA[{{ post.content | strip | replace: cdata_end_token, cdata_end_token_escaped }}]]></content>
+<author><name>{{ site.author | xml_escape }}</name></author>
+{%- if post.description %}
+<summary type="html"><![CDATA[{{ post.description | strip_html | normalize_whitespace | replace: cdata_end_token, cdata_end_token_escaped }}]]></summary>
+{%- endif %}
+</entry>
+{%- endfor %}
+</feed>

@@ -9,7 +9,7 @@
       <h1 id="list-title">{{ b.title | escape }}</h1>
       <svg class="pen" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 40 6.5, 95 11.5, 150 9 S 245 6.8, 298 4.5"/></svg>
       <p>{{ b.description | escape }}</p>
-      <div class="tags">{% for t in b.tags %}<span><b>{{ t.name | escape }}</b>: {{ t.about | escape }}</span>{% endfor %}</div>
+      <div class="tags">{% for t in b.tags %}<span><b>{{ t.name | escape }}</b>{% if lang_fr %} :{% else %}:{% endif %} {{ t.about | escape }}</span>{% endfor %}</div>
     </div>
   </div>
   <div class="wrap posts">

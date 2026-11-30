@@ -20,14 +20,14 @@
 <meta property="og:url" content="https://baileydigital.io{{ page.url }}">
 <meta property="og:title" content="{{ meta_title | escape }}">
 <meta property="og:description" content="{{ meta_description | escape }}">
-<meta property="og:image" content="https://baileydigital.io/og.png">
+<meta property="og:image" content="https://baileydigital.io/{% if lang_fr %}og-fr.png{% else %}og.png{% endif %}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BaileyDigital. I’m Corey Bailey. I design and build apps for small businesses.">
+<meta property="og:image:alt" content="BaileyDigital. {{ h.hero.name | escape }} {{ h.hero.headline | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ meta_title | escape }}">
 <meta name="twitter:description" content="{{ meta_description | escape }}">
-<meta name="twitter:image" content="https://baileydigital.io/og.png">
+<meta name="twitter:image" content="https://baileydigital.io/{% if lang_fr %}og-fr.png{% else %}og.png{% endif %}">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
@@ -134,14 +134,25 @@
   .btn:active { transform: scale(.98); }
   .on-dark .btn, .bar:not(.is-light) .btn { background: var(--white); color: var(--navy); }
   .btn--lg { min-height: 52px; padding: 0 24px; font-size: 17px; }
-  @media (max-width: 560px) { .bar nav .text { display: none; } .bar .btn { min-height: 40px; padding: 0 14px; font-size: 14px; } .bar__mark { height: 22px; } }
   /* the language switch (FR / EN): the same page in the other language, styled like the Blog link */
   .bar nav a.lang { text-decoration: none; opacity: .86; }
   .bar nav a.lang:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
-  /* PENDING CCO: the phone bar. With the switch shown, the bar stops fitting at 403px (English)
-     and 420px (French), measured 2026-11-30, so it is hidden up to 428px until the CCO decides.
-     Its own rule, not .text: it must stay independent of the rule that hides Blog. */
-  @media (max-width: 428px) { .bar nav a.lang { display: none; } }
+  /* Phones: at the top of the page the bar holds Blog and the switch; once the hero's button has
+     left the screen (js/bar.js sets .is-reading), the bar's button takes their place. Hidden items
+     are visibility:hidden, so they can't be focused or tapped. A short crossfade; instant with
+     Reduce Motion. Above 560px all of them show. */
+  .bar__links { display: contents; }
+  @media (max-width: 560px) {
+    .bar .btn { min-height: 40px; padding: 0 14px; font-size: 14px; } .bar__mark { height: 22px; }
+    .bar nav { display: grid; align-items: center; justify-items: end; }
+    .bar__links { display: flex; align-items: center; gap: 22px; grid-area: 1 / 1; transition: opacity 200ms ease, visibility 200ms; }
+    .bar nav .btn { grid-area: 1 / 1; transition: opacity 200ms ease, visibility 200ms, transform 160ms ease, background-color 160ms ease; }
+    .bar:not(.is-reading) nav .btn, .bar.is-reading .bar__links { opacity: 0; visibility: hidden; }
+  }
+  @media (max-width: 560px) and (prefers-reduced-motion: reduce) { .bar__links, .bar nav .btn { transition: none; } }
+  /* the bar's button stays on one line from 360px up: narrower side padding first, then a smaller wordmark */
+  @media (max-width: 384px) { .bar .btn { padding: 0 8px; } }
+  @media (max-width: 376px) { .bar__mark { height: 20px; } }
 
   /* ---------- pen line (signature) ---------- */
   [data-pen-host] { position: relative; }
@@ -153,9 +164,13 @@
 
   /* ---------- 1 hero: the owner's phone at 7pm ---------- */
   #hero .hero { background: var(--navy); }
+  /* The stage is a column. On wide screens the copy is centred between the bar's height above and the same
+     below (the middle of the window, as drawn) and, when the window is too short for that, it starts under
+     the bar instead of behind it. The phone sits beside it, positioned on its own. */
+  .hero { display: flex; flex-direction: column; padding-block: calc(72px + env(safe-area-inset-top, 0px)) 72px; }
   .hero__glow { position: absolute; z-index: 0; width: 70vmax; height: 70vmax; left: 52%; top: 50%; translate: -10% -50%; border-radius: 50%; pointer-events: none;
     background: radial-gradient(closest-side, rgba(129,151,242,.16), rgba(129,151,242,.05) 55%, rgba(22,32,63,0)); will-change: transform; }
-  .hero__copy { position: absolute; z-index: 3; left: var(--edge-l); top: 50%; translate: 0 -50%; width: min(36rem, 44vw); will-change: transform; }
+  .hero__copy { position: relative; z-index: 3; flex: none; margin-block: auto; margin-left: var(--edge-l); width: min(36rem, 44vw); will-change: transform; }
   .hero__name { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 500; }
   .hero__name img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
   .hero h1 { margin-top: 18px; font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.03em; }
@@ -194,14 +209,20 @@
   .nt__new { opacity: 0; display: flex; gap: 6px; align-items: baseline; color: #DDE4FF; will-change: opacity; }
   .nt__new::before { content: ""; flex: 0 0 auto; width: 9px; height: 5px; border-left: 2px solid var(--pen-on-navy); border-bottom: 2px solid var(--pen-on-navy); rotate: -45deg; translate: 0 -2px; }
   @media (max-width: 860px) {
-    .hero__copy { top: calc(72px + env(safe-area-inset-top, 0px)); translate: none; width: auto; right: var(--gutter-r); }
+    /* Phones and narrow windows: the copy, centred, then the phone under it, on the same axis. The phone
+       starts 24px below the copy's last line, and never higher than 380px (the copy's min-height). */
+    .hero { padding: calc(72px + env(safe-area-inset-top, 0px)) var(--gutter-r) 0 var(--gutter-l); }
+    .hero__copy { margin: 0; width: auto; min-height: 284px; text-align: center; }
+    .hero__name { justify-content: center; }
+    .hero__sub { margin-inline: auto; }
     .hero h1 { font-size: clamp(1.9rem, 7.6vw, 2.5rem); margin-top: 12px; }
     .hero__name { font-size: 16px; } .hero__name img { width: 30px; height: 30px; }
     .hero__sub { font-size: 15px; margin-top: 12px; }
     .hero__cta { margin-top: 18px; }
-    /* the line under the button: a little tighter, so it clears the phone (its top sits at 380px) up to 440px wide */
+    /* the line under the button: a little tighter */
     .hero__note { margin-top: 8px; line-height: 1.45; }
-    .lock { right: 50%; translate: 50% 0; top: calc(380px + env(safe-area-inset-top, 0px)); height: min(98svh, 760px); }
+    .lock { position: relative; flex: none; align-self: center; margin-top: 24px; right: auto; top: auto; translate: none;
+      max-width: calc(100% + var(--gutter-l) + var(--gutter-r)); height: min(98svh, 760px); }
     .lock__time { padding-top: 9%; font-size: 52px; } .lock__list { margin-top: 7%; gap: 6px; }
     .hero__glow { left: 50%; top: 80%; translate: -50% -50%; }
   }
@@ -361,11 +382,13 @@ After line). These are the draft's values; the words are in _data/home.yml. {%- 
 {%- assign row_cues = "0.22|0.58" | split: "|" %}
 <header class="bar" id="bar">
   <a href="#top" aria-label="{{ h.header.logo_label | escape }}"><svg class="bar__mark" viewBox="0 0 356 74" role="img" aria-label="{{ h.header.wordmark_label | escape }}"><use href="#wm"/></svg></a>
-  <nav aria-label="Main">
+  <nav aria-label="{% if lang_fr %}Navigation principale{% else %}Main{% endif %}">
+    <span class="bar__links">
     <a class="text" href="{{ url_blog }}">{{ h.header.blog | escape }}</a>
 {%- if pair_url %}
     <a class="lang" href="{{ pair_url }}" lang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" hreflang="{% if lang_fr %}en{% else %}fr-CA{% endif %}" aria-label="{{ h.header.lang_switch_label | escape }}">{{ h.header.lang_switch | escape }}</a>
 {%- endif %}
+    </span>
     <a class="btn" href="#walk-through">{{ h.header.cta | escape }}</a>
   </nav>
 </header>
@@ -580,6 +603,7 @@ After line). These are the draft's values; the words are in _data/home.yml. {%- 
 
 <script src="/js/scrollcraft.js"></script>
 <script src="/js/home.js"></script>
+<script src="/js/bar.js"></script>
 <script defer src="/js/cf-beacon.min.js" data-cf-beacon='{"token": "234b827a022244f7b3ee44b6e63d215c"}'></script>
 </body>
 </html>

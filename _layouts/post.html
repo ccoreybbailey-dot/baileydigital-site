@@ -15,7 +15,7 @@ layout: blog
   <div class="body">
 {{ content | replace_first: "<p>", '<p class="open">' }}
   </div>
-  <aside class="end" aria-label="About the author">
+  <aside class="end" aria-label="{% if lang_fr %}À propos de l’auteur{% else %}About the author{% endif %}">
     <img src="/img/corey.webp" width="800" height="800" loading="lazy" alt="">
     <div>
       <b>{{ b.author | escape }}</b>
